@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/videos",
+      "destination": "/api/videos"
+    },
+    {
+      "source": "/api/stream/:id",
+      "destination": "/api/stream/[id]?id=:id"
+    }
+  ]
+}

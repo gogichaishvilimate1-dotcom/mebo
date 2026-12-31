@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>MEBO TECHNICS — BJJ Instructionals</title>
+  <style>
+    :root {
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #09090B;
+      --bg-secondary: #141419;
+      --bg-card: #1C1C24;
+      --accent: #9333EA;
+      --accent-hover: #A855F7;
+      --accent-soft: rgba(147, 51, 234, 0.14);
+      --text-main: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --border: #292933;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --glow: 0 0 24px rgba(147, 51, 234, 0.22);
+      --nav-bg: rgba(9, 9, 11, 0.85);
+    }
+
+    [data-theme="light"] {
+      --bg-main: #FFFFFF;
+      --bg-secondary: #F7F7F7;
+      --bg-card: #FFFFFF;
+      --accent: #FF6B00;
+      --accent-hover: #E56000;
+      --accent-soft: rgba(255, 107, 0, 0.1);
+      --text-main: #171717;
+      --text-secondary: #777777;
+      --border: #E8E8E8;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      --glow: 0 8px 24px rgba(255, 107, 0, 0.18);
+      --nav-bg: rgba(255, 255, 255, 0.9);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font);
+      min-height: 100vh;
+      transition: background var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .brand-logo { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+
+    .nav-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .nav-btn:hover { color: var(--text-main); background: var(--bg-secondary); }
+    .nav-btn.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .theme-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-main);
+      transition: all var(--transition);
+    }
+
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      padding: 12px 24px 20px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      gap: 6px;
+    }
+
+    .mobile-drawer.open { display: flex; }
+
+    .container { max-width: 1320px; margin: 0 auto; padding: 32px 24px 80px; }
+    .section { margin-bottom: 48px; }
+    .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 20px; gap: 12px; }
+    .section-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+    .section-count { font-size: 0.88rem; color: var(--text-secondary); }
+
+    .hero {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      min-height: 340px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      margin-bottom: 48px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-content { padding: 48px; display: flex; flex-direction: column; justify-content: center; gap: 16px; z-index: 2; }
+    .hero-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero-title { font-size: clamp(1.9rem, 3.5vw, 2.7rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+    .hero-meta { font-size: 0.95rem; color: var(--text-secondary); font-weight: 500; }
+    .hero-desc { font-size: 1rem; color: var(--text-secondary); line-height: 1.55; max-width: 520px; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all var(--transition);
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); box-shadow: var(--glow); transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all var(--transition);
+    }
+
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-media { position: relative; background: var(--bg-card); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--glow); }
+
+    .card-cover { position: relative; aspect-ratio: 16 / 9; background: var(--bg-secondary); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .card-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .card:hover .card-cover img { transform: scale(1.04); }
+
+    .cover-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+    .card-duration {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(9, 9, 11, 0.82);
+      color: #FAFAFA;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-title { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+    .card-instructor { font-size: 0.84rem; font-weight: 600; color: var(--accent); }
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .search-box { position: relative; max-width: 640px; margin-bottom: 32px; }
+    .search-input {
+      width: 100%;
+      padding: 14px 18px 14px 46px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+      transition: all var(--transition);
+    }
+
+    .search-input:focus { border-color: var(--accent); box-shadow: var(--glow); }
+    .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); pointer-events: none; }
+
+    .detail-layout { display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: start; }
+    .player-shell { position: relative; background: #000; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .player-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+    .player-frame iframe, .player-frame video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 0; }
+
+    .player-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+      background: #09090B;
+      color: #FAFAFA;
+      transition: opacity 0.25s ease;
+    }
+
+    .player-overlay.hidden { opacity: 0; pointer-events: none; }
+    .player-spinner { width: 34px; height: 34px; border: 3px solid rgba(255, 255, 255, 0.2); border-top-color: var(--accent); border-radius: 50%; animation: playerSpin 0.8s linear infinite; }
+    @keyframes playerSpin { to { transform: rotate(360deg); } }
+
+    .player-overlay-title { font-size: 1rem; font-weight: 700; }
+    .player-overlay-msg { max-width: 440px; font-size: 0.88rem; color: #A1A1AA; line-height: 1.5; }
+    .player-note { padding: 12px 16px; background: var(--bg-secondary); color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5; border-top: 1px solid var(--border); }
+    .player-note:empty { display: none; }
+
+    .lesson-meta-box { margin-top: 20px; padding: 24px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-secondary); }
+    .lesson-nav-bar { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
+
+    .curriculum-panel { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .chapter-title { padding: 14px 18px; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); border-bottom: 1px solid var(--border); background: var(--bg-card); }
+    .lesson-item { width: 100%; text-align: left; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); transition: background var(--transition); }
+    .lesson-item:last-child { border-bottom: none; }
+    .lesson-item:hover { background: var(--bg-card); }
+    .lesson-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .lesson-item-title { font-size: 0.92rem; line-height: 1.35; }
+
+    .empty-state { padding: 56px 24px; text-align: center; border: 1px dashed var(--border); border-radius: var(--radius); background: var(--bg-secondary); color: var(--text-secondary); }
+    .empty-state h3 { color: var(--text-main); margin-bottom: 8px; }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-media { min-height: 220px; }
+      .detail-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .hero-content { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand" onclick="navigate('home')">
+        <div class="brand-logo" id="brandLogo"></div>
+        <span>MEBO TECHNICS</span>
+      </div>
+
+      <nav class="nav-links" id="desktopNav">
+        <button class="nav-btn active" data-route="home" onclick="navigate('home')">Home</button>
+        <button class="nav-btn" data-route="instructionals" onclick="navigate('instructionals')">Instructionals</button>
+        <button class="nav-btn" data-route="search" onclick="navigate('search')">Search</button>
+        <button class="nav-btn" data-route="continue" onclick="navigate('continue')">Recently Opened</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="refreshBtn" onclick="loadInstructionals(true)" title="Refresh library" aria-label="Refresh library" style="width:auto;padding:0 12px;gap:6px;font-size:0.85rem;font-weight:600;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Refresh
+        </button>
+        <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="Switch theme" aria-label="Switch theme"></button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <button class="nav-btn" data-route="home" onclick="navigate('home'); toggleMobileMenu()">Home</button>
+      <button class="nav-btn" data-route="instructionals" onclick="navigate('instructionals'); toggleMobileMenu()">Instructionals</button>
+      <button class="nav-btn" data-route="search" onclick="navigate('search'); toggleMobileMenu()">Search</button>
+      <button class="nav-btn" data-route="continue" onclick="navigate('continue'); toggleMobileMenu()">Recently Opened</button>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <script>
+    // =====================================================
+    // GOOGLE DRIVE CONFIG
+    // No keys belong in this file. Vercel Serverless Functions read them from
+    // Environment Variables and this page only calls /api/videos.
+    // =====================================================
+    const DRIVE_FOLDER_ID = "1TEu99wMNd-nV8hqgMOLUbJtc-MXyygIV";
+
+    let VIDEO_LIBRARY = [];
+    let libraryError = "";
+    let isLoadingLibrary = false;
+    let pollIntervalId = null;
+
+    const THEME_KEY = "mebo_theme";
+    const RECENT_KEY = "mebo_recent_opened_v1";
+
+    let INSTRUCTIONALS = [];
+    let currentRoute = "home";
+    let searchQuery = "";
+    let activeCourseId = null;
+    let activeLessonIndex = 0;
+    let playerOpen = false;
+    let loadTimeoutId = null;
+
+    function formatDuration(millis) {
+      const totalSec = Math.floor(Number(millis) / 1000);
+      if (!totalSec || totalSec <= 0) return "";
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if (h > 0) return `${h}h ${m}m`;
+      if (m > 0) return `${m}m ${s.toString().padStart(2, "0")}s`;
+      return `${s}s`;
+    }
+
+    async function fetchVideos(forceRefresh) {
+      if (location.protocol === "file:") {
+        throw new Error("Open this site through your deployed Vercel URL so /api/videos can run.");
+      }
+      let res;
+      try {
+        res = await fetch(`/api/videos${forceRefresh ? "?refresh=1" : ""}`, { cache: "no-store" });
+      } catch {
+        throw new Error("Could not reach /api/videos. Check your internet connection or Vercel deployment.");
+      }
+      let data = null;
+      try { data = await res.json(); } catch {}
+      if (!res.ok || !Array.isArray(data?.videos)) {
+        throw new Error(data?.error || "Video API error. Check your Google Drive environment variables in Vercel and redeploy.");
+      }
+      return data.videos;
+    }
+
+    function getRecentStore() {
+      try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "{}"); } catch { return {}; }
+    }
+
+    function saveRecentlyOpened(courseId, lessonId, lessonIndex) {
+      const store = getRecentStore();
+      store[courseId] = { courseId, lessonId, lessonIndex, updatedAt: Date.now() };
+      try { localStorage.setItem(RECENT_KEY, JSON.stringify(store)); } catch {}
+    }
+
+    function getRecentlyOpenedList() {
+      const entries = Object.values(getRecentStore()).sort((a, b) => b.updatedAt - a.updatedAt);
+      const results = [];
+      for (const entry of entries) {
+        const course = INSTRUCTIONALS.find(c => c.id === entry.courseId);
+        if (!course) continue;
+        const lessons = flattenLessons(course);
+        const lessonIndex = lessons.findIndex(l => l.id === entry.lessonId);
+        if (lessonIndex < 0) continue;
+        results.push({ course, entry: { ...entry, lessonIndex } });
+      }
+      return results;
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+
+      const accent = theme === "dark" ? "#9333EA" : "#FF6B00";
+      const fg = theme === "dark" ? "#FAFAFA" : "#171717";
+
+      document.getElementById("brandLogo").innerHTML = `
+        <svg viewBox="0 0 36 36" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="32" height="32" rx="8" stroke="${accent}" stroke-width="2.5"/>
+          <path d="M9 24V12L18 20L27 12V24" stroke="${fg}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="11" r="2.2" fill="${accent}"/>
+        </svg>
+      `;
+
+      document.getElementById("themeToggle").innerHTML = theme === "dark"
+        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
+        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileDrawer").classList.toggle("open");
+    }
+
+    const clean = text => String(text || "")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    function extractDriveFileId(value) {
+      const raw = String(value || "").trim();
+      if (!raw) return "";
+      const pathMatch = raw.match(/\/file\/d\/([\w-]{10,})/);
+      if (pathMatch) return pathMatch[1];
+      const queryMatch = raw.match(/[?&]id=([\w-]{10,})/);
+      if (queryMatch) return queryMatch[1];
+      return /^[\w-]{10,}$/.test(raw) ? raw : "";
+    }
+
+    function getGoogleDrivePreviewUrl(driveFileId) {
+      const id = extractDriveFileId(driveFileId);
+      return id ? `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview` : "";
+    }
+
+    function getGoogleDriveOpenUrl(driveFileId) {
+      const id = extractDriveFileId(driveFileId);
+      return id ? `https://drive.google.com/file/d/${encodeURIComponent(id)}/view` : "";
+    }
+
+    function normalizeLibrary(items) {
+      if (!Array.isArray(items)) return [];
+      return items.map((item, idx) => {
+        const id = String(item.id || `item-${idx + 1}`);
+        const title = clean(item.title || "Untitled");
+        const instructor = clean(item.instructor || "");
+        const description = clean(item.description || "");
+        const cover = String(item.cover || "").trim();
+        const duration = clean(item.duration || "");
+        const createdTime = String(item.createdTime || "");
+        return {
+          id, title, instructor, description, cover, duration, createdTime,
+          chapters: [{
+            title: "Video",
+            lessons: [{
+              id,
+              title,
+              driveFileId: extractDriveFileId(item.driveFileId),
+              type: item.type || "google-drive"
+            }]
+          }]
+        };
+      });
+    }
+
+    async function loadInstructionals(forceRefresh = false) {
+      if (isLoadingLibrary) return;
+      isLoadingLibrary = true;
+      const previousError = libraryError;
+      const btn = document.getElementById("refreshBtn");
+      if (btn) btn.disabled = true;
+      if (!INSTRUCTIONALS.length) { libraryError = ""; render(); }
+
+      let changed = false;
+      try {
+        const videos = await fetchVideos(forceRefresh);
+        changed = JSON.stringify(videos) !== JSON.stringify(VIDEO_LIBRARY);
+        VIDEO_LIBRARY = videos;
+        INSTRUCTIONALS = normalizeLibrary(videos);
+        libraryError = "";
+      } catch (err) {
+        libraryError = err.message;
+        console.error(err);
+      } finally {
+        isLoadingLibrary = false;
+        if (btn) btn.disabled = false;
+        // Redraw only when something changed, so typing and playback are not interrupted.
+        if (changed || libraryError !== previousError || !INSTRUCTIONALS.length) {
+          if (currentRoute === "search" && document.getElementById("searchResults") && libraryError === previousError) {
+            updateSearch(searchQuery);
+          } else {
+            render();
+          }
+        }
+      }
+    }
+
+    function startAutoSync() {
+      if (pollIntervalId) clearInterval(pollIntervalId);
+      pollIntervalId = setInterval(() => {
+        if (currentRoute !== "detail" && !document.hidden) {
+          loadInstructionals();
+        }
+      }, 60000);
+    }
+
+    function flattenLessons(course) {
+      return (course.chapters || []).flatMap(ch => ch.lessons || []);
+    }
+
+    function navigate(route, courseId = null, lessonIdx = 0, autoPlay = false) {
+      currentRoute = route;
+      if (courseId) activeCourseId = courseId;
+      activeLessonIndex = lessonIdx;
+      playerOpen = route === "detail" && autoPlay;
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.route === route);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    }
+
+    function openPlayer() {
+      playerOpen = true;
+      render();
+    }
+
+    function renderCard(course) {
+      const lessons = flattenLessons(course);
+      const coverHtml = course.cover
+        ? `<img src="${clean(course.cover)}" alt="${course.title}" loading="lazy" onerror="this.remove()" />`
+        : `<div class="cover-placeholder">
+             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+             <span>MEBO TECHNICS</span>
+           </div>`;
+      const badgeText = course.duration || (lessons.length === 1 ? "Google Drive" : `${lessons.length} videos`);
+      return `
+        <article class="card" onclick="navigate('detail', '${clean(course.id)}', 0, false)">
+          <div class="card-cover">${coverHtml}<span class="card-duration">${badgeText}</span></div>
+          <div class="card-body">
+            <div class="card-instructor">${course.instructor || "MEBO TECHNICS"}</div>
+            <h3 class="card-title">${course.title}</h3>
+            <p class="card-desc">${course.description || ""}</p>
+          </div>
+        </article>
+      `;
+    }
+
+    function emptyLibraryHtml() {
+      if (isLoadingLibrary) {
+        return `<div class="empty-state"><h3>Loading videos from Google Drive…</h3></div>`;
+      }
+      if (libraryError) {
+        return `
+          <div class="empty-state">
+            <h3>Google Drive connection error</h3>
+            <p>${clean(libraryError)}</p>
+            <div style="margin-top:16px;"><button class="btn-primary" onclick="loadInstructionals(true)">Retry</button></div>
+          </div>
+        `;
+      }
+      return `
+        <div class="empty-state">
+          <h3>No MP4 videos found</h3>
+          <p>The folder opened, but it has no MP4 files. Put .mp4 files directly in it (not in subfolders), then refresh.</p>
+          <p>Folder ID: <strong>${clean(DRIVE_FOLDER_ID)}</strong></p>
+          <div style="margin-top:16px;"><button class="btn-primary" onclick="loadInstructionals(true)">Refresh Library</button></div>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      if (INSTRUCTIONALS.length === 0) return emptyLibraryHtml();
+      const featured = INSTRUCTIONALS[0];
+      const recentOpened = getRecentlyOpenedList();
+      const recent = [...INSTRUCTIONALS].sort((a, b) => b.createdTime.localeCompare(a.createdTime)).slice(0, 4);
+      const recentOpenedHtml = recentOpened.length > 0 ? `
+        <section class="section">
+          <div class="section-header"><h2 class="section-title">Recently Opened</h2><span class="section-count">${recentOpened.length} item(s)</span></div>
+          <div class="grid">${recentOpened.map(({ course }) => renderCard(course)).join("")}</div>
+        </section>
+      ` : "";
+      const featuredCover = featured.cover
+        ? `<img src="${clean(featured.cover)}" alt="${featured.title}" />`
+        : `<div class="cover-placeholder" style="font-size:1.1rem;">MEBO TECHNICS</div>`;
+      return `
+        <section class="hero">
+          <div class="hero-content">
+            <span class="hero-badge">Featured Instructional</span>
+            <h1 class="hero-title">${featured.title}</h1>
+            <div class="hero-meta">${featured.instructor || "MEBO TECHNICS"} · ${flattenLessons(featured).length} video(s)</div>
+            <p class="hero-desc">${featured.description || ""}</p>
+            <button class="btn-primary" onclick="navigate('detail', '${clean(featured.id)}', 0, true)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Watch Now
+            </button>
+          </div>
+          <div class="hero-media">${featuredCover}</div>
+        </section>
+        ${recentOpenedHtml}
+        <section class="section">
+          <div class="section-header"><h2 class="section-title">Recently Added</h2><span class="section-count">${recent.length} items</span></div>
+          <div class="grid">${recent.map(c => renderCard(c)).join("")}</div>
+        </section>
+        <section class="section">
+          <div class="section-header"><h2 class="section-title">All Instructionals</h2><span class="section-count">${INSTRUCTIONALS.length} total</span></div>
+          <div class="grid">${INSTRUCTIONALS.map(c => renderCard(c)).join("")}</div>
+        </section>
+      `;
+    }
+
+    function renderInstructionals() {
+      if (INSTRUCTIONALS.length === 0) return emptyLibraryHtml();
+      return `
+        <section class="section">
+          <div class="section-header"><h1 class="section-title">All Instructionals</h1><span class="section-count">${INSTRUCTIONALS.length} available</span></div>
+          <div class="grid">${INSTRUCTIONALS.map(c => renderCard(c)).join("")}</div>
+        </section>
+      `;
+    }
+
+    function searchResults() {
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return INSTRUCTIONALS;
+      return INSTRUCTIONALS.filter(c =>
+        [c.title, c.instructor, c.description, ...flattenLessons(c).map(l => l.title)]
+          .join(" ").toLowerCase().includes(q)
+      );
+    }
+
+    function resultsHtml(list) {
+      return list.length > 0
+        ? `<div class="grid">${list.map(c => renderCard(c)).join("")}</div>`
+        : `<div class="empty-state"><h3>No matches</h3><p>Try a different keyword.</p></div>`;
+    }
+
+    function updateSearch(value) {
+      searchQuery = value;
+      const list = searchResults();
+      document.getElementById("searchCount").textContent = `${list.length} result(s)`;
+      document.getElementById("searchResults").innerHTML = resultsHtml(list);
+    }
+
+    function renderSearch() {
+      const filtered = searchResults();
+      return `
+        <section class="section">
+          <div class="section-header"><h1 class="section-title">Search Library</h1><span class="section-count" id="searchCount">${filtered.length} result(s)</span></div>
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="search-input" placeholder="Search titles, instructors, or lessons..." value="${searchQuery.replace(/"/g, '&quot;')}" oninput="updateSearch(this.value)" autofocus />
+          </div>
+          <div id="searchResults">${resultsHtml(filtered)}</div>
+        </section>
+      `;
+    }
+
+    function renderContinue() {
+      const list = getRecentlyOpenedList();
+      if (list.length === 0) {
+        return `<div class="empty-state"><h3>Nothing opened yet</h3><p>Videos you open in the player will appear here for quick access.</p></div>`;
+      }
+      return `
+        <section class="section">
+          <div class="section-header"><h1 class="section-title">Recently Opened</h1><span class="section-count">${list.length} item(s)</span></div>
+          <div class="grid">
+            ${list.map(({ course, entry }) => `
+              <article class="card" onclick="navigate('detail', '${clean(course.id)}', ${entry.lessonIndex || 0}, true)">
+                <div class="card-cover">${course.cover ? `<img src="${clean(course.cover)}" alt="${course.title}" />` : `<div class="cover-placeholder">MEBO TECHNICS</div>`}<span class="card-duration">Open</span></div>
+                <div class="card-body">
+                  <div class="card-instructor">${course.instructor || "MEBO TECHNICS"}</div>
+                  <h3 class="card-title">${course.title}</h3>
+                  <p class="card-desc">Click to reopen in the Google Drive player.</p>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDetail() {
+      const course = INSTRUCTIONALS.find(c => c.id === activeCourseId) || INSTRUCTIONALS[0];
+      if (!course) return emptyLibraryHtml();
+      const lessons = flattenLessons(course);
+      if (activeLessonIndex >= lessons.length) activeLessonIndex = 0;
+      const lesson = lessons[activeLessonIndex];
+      const hasPrev = activeLessonIndex > 0;
+      const hasNext = activeLessonIndex < lessons.length - 1;
+      const previewUrl = getGoogleDrivePreviewUrl(lesson.driveFileId);
+      const openUrl = getGoogleDriveOpenUrl(lesson.driveFileId);
+      const curriculumHtml = (course.chapters || []).map(ch => {
+        const itemsHtml = (ch.lessons || []).map(l => {
+          const idx = lessons.indexOf(l);
+          return `<button class="lesson-item ${idx === activeLessonIndex ? "active" : ""}" onclick="navigate('detail', '${clean(course.id)}', ${idx}, true)"><span class="lesson-item-title">${idx + 1}. ${l.title}</span></button>`;
+        }).join("");
+        return `<div class="chapter-title">${ch.title}</div>${itemsHtml}`;
+      }).join("");
+      const playerInnerHtml = !playerOpen
+        ? `<div class="player-overlay"><div class="player-overlay-title">${lesson.title}</div><p class="player-overlay-msg">The video will only load from Google Drive after you click Watch Now.</p><button class="btn-primary" onclick="openPlayer()"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>Watch Now</button></div>`
+        : lesson.type === "private-stream"
+        ? `<video id="privateVideo" src="/api/stream/${encodeURIComponent(lesson.driveFileId)}" controls autoplay playsinline></video>`
+        : !previewUrl
+        ? `<div class="player-overlay"><div class="player-overlay-title">Video unavailable</div><p class="player-overlay-msg">No valid Google Drive file ID is available for this video.</p></div>`
+        : `
+          <div class="player-overlay" id="playerLoading">
+            <div class="player-spinner"></div>
+            <div class="player-overlay-title">Loading Google Drive player…</div>
+            <p class="player-overlay-msg">If blank or restricted, confirm the file is shared as "Anyone with the link" (Viewer).</p>
+          </div>
+          <iframe id="gdriveIframe" src="${previewUrl}" title="${lesson.title}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        `;
+      const playerNoteHtml = playerOpen && previewUrl && lesson.type !== "private-stream"
+        ? `Playback controls are managed by Google Drive's embedded player. Trouble playing? <a href="${openUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Open directly in Google Drive</a>.`
+        : "";
+      return `
+        <div style="margin-bottom: 18px;"><button class="btn-secondary" onclick="navigate('home')">← Back</button></div>
+        <div class="detail-layout">
+          <div>
+            <div class="player-shell" id="playerShell">
+              <div class="player-frame">${playerInnerHtml}</div>
+              <div class="player-note" id="playerNote">${playerNoteHtml}</div>
+            </div>
+            <div class="lesson-meta-box">
+              <div class="card-instructor" style="margin-bottom:6px;">${course.instructor || "MEBO TECHNICS"}</div>
+              <h1 style="font-size:1.5rem; margin-bottom:8px;">${lesson.title}</h1>
+              <p style="color:var(--text-secondary); line-height:1.55;">${course.title}${course.description ? ` — ${course.description}` : ""}</p>
+              <div class="lesson-nav-bar">
+                <button class="btn-secondary" ${hasPrev ? `onclick="navigate('detail', '${clean(course.id)}', ${activeLessonIndex - 1}, true)"` : "disabled style='opacity:0.4;cursor:not-allowed;'"}>← Previous</button>
+                <button class="btn-primary" ${hasNext ? `onclick="navigate('detail', '${clean(course.id)}', ${activeLessonIndex + 1}, true)"` : "disabled style='opacity:0.4;cursor:not-allowed;'"}>Next →</button>
+              </div>
+            </div>
+          </div>
+          <aside class="curriculum-panel">${curriculumHtml}</aside>
+        </div>
+      `;
+    }
+
+    function stopPlayer() {
+      clearTimeout(loadTimeoutId);
+      loadTimeoutId = null;
+      const iframe = document.getElementById("gdriveIframe");
+      if (iframe) iframe.src = "about:blank";
+      const video = document.getElementById("privateVideo");
+      if (video) { video.pause(); video.removeAttribute("src"); video.load(); }
+    }
+
+    function wireVideoPlayer() {
+      if (!playerOpen) return;
+      const iframe = document.getElementById("gdriveIframe");
+      const loadingEl = document.getElementById("playerLoading");
+      const note = document.getElementById("playerNote");
+      const video = document.getElementById("privateVideo");
+      if (!iframe && !video) return;
+      const course = INSTRUCTIONALS.find(c => c.id === activeCourseId) || INSTRUCTIONALS[0];
+      const lesson = flattenLessons(course)?.[activeLessonIndex];
+      if (course && lesson) saveRecentlyOpened(course.id, lesson.id, activeLessonIndex);
+      if (video) {
+        video.addEventListener("error", () => {
+          note.textContent = "This video could not be played. Check the server window. MP4 files should use H.264 video.";
+        });
+        return;
+      }
+      const hideLoading = () => {
+        clearTimeout(loadTimeoutId);
+        if (loadingEl) loadingEl.classList.add("hidden");
+      };
+      iframe.addEventListener("load", hideLoading, { once: true });
+      iframe.addEventListener("error", () => {
+        clearTimeout(loadTimeoutId);
+        if (loadingEl) {
+          loadingEl.classList.remove("hidden");
+          loadingEl.innerHTML = `<div class="player-overlay-title">Could not load Google Drive video</div><p class="player-overlay-msg">Check sharing permissions or Drive quota.</p>`;
+        }
+      }, { once: true });
+      loadTimeoutId = setTimeout(() => {
+        if (loadingEl && !loadingEl.classList.contains("hidden")) {
+          loadingEl.classList.add("hidden");
+          if (note) note.innerHTML += " If blank or restricted, share as <strong>Anyone with the link (Viewer)</strong>.";
+        }
+      }, 10000);
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      stopPlayer();
+      if (currentRoute === "home") app.innerHTML = renderHome();
+      else if (currentRoute === "instructionals") app.innerHTML = renderInstructionals();
+      else if (currentRoute === "search") app.innerHTML = renderSearch();
+      else if (currentRoute === "continue") app.innerHTML = renderContinue();
+      else if (currentRoute === "detail") {
+        app.innerHTML = renderDetail();
+        wireVideoPlayer();
+      }
+      if (libraryError && INSTRUCTIONALS.length) {
+        app.insertAdjacentHTML("afterbegin",
+          `<div class="empty-state" style="padding:14px;margin-bottom:20px;">Could not refresh: ${clean(libraryError)}</div>`);
+      }
+    }
+
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    loadInstructionals();
+    startAutoSync();
+  </script>
+</body>
+</html>
